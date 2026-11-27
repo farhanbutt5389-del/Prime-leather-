@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOGANZA - Luxury Bags</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f7f1e8;color:#2b2118}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none}
+.topbar{background:#8b6a4a;color:#fff;text-align:center;padding:8px;font-size:13px}
+header{position:sticky;top:0;z-index:100;background:rgba(255,251,245,.88);backdrop-filter:blur(12px);border-bottom:1px solid #e8ddd0;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:2px}.logo span{color:#b88a5a}
+.search{flex:1;max-width:420px;display:flex;background:#fff;border:1px solid #e8ddd0;border-radius:999px;overflow:hidden}
+.search input{flex:1;border:none;padding:11px 14px;outline:none}.search button{background:#8b6a4a;color:#fff;padding:0 16px;font-size:16px}
+.iconBtn{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e8ddd0;display:flex;align-items:center;justify-content:center;font-size:19px}
+.menuBtn{font-size:22px;background:#fff;border:1px solid #e8ddd0;width:42px;height:42px;border-radius:12px}
+.drawer{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#fffdf9;z-index:200;transition:.3s;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.1)}
+.drawer.open{right:0}.drawer a{display:block;padding:13px 12px;border-radius:12px;font-weight:600;border-bottom:1px solid #f0e8dd}.drawer a.admin{background:#2b2118;color:#fff;margin-top:12px;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:150}.overlay.show{display:block}
+.hero{margin:16px;border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(135deg,#d9b896,#f3e6d3);min-height:340px;display:flex;align-items:center}
+.heroInner{padding:28px;max-width:600px}.heroInner h1{font-family:'Playfair Display',serif;font-size:38px;line-height:1.1}.heroInner p{margin:12px 0;color:#6b5642}
+.heroImg{position:absolute;right:0;top:0;width:45%;height:100%;object-fit:cover}
+.btn{background:#8b6a4a;color:#fff;padding:13px 22px;border-radius:999px;font-weight:800}.btn2{background:#fff;color:#2b2118;padding:13px 22px;border-radius:999px;font-weight:800;border:1px solid #e8ddd0}
+.section{padding:18px 16px;max-width:1100px;margin:auto}.secHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.secHead h2{font-family:'Playfair Display',serif;font-size:24px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chip{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid #e8ddd0;white-space:nowrap;font-weight:700;font-size:13px}.chip.active{background:#2b2118;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.heroInner h1{font-size:52px}}
+.card{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(139,106,74,.12)}
+.card img{width:100%;height:200px;object-fit:cover}.cardBody{padding:12px}.cardBody h3{font-size:15px}.price{font-weight:800;margin:6px 0}.price s{color:#999;font-weight:400;font-size:13px}
+.addBtn{width:100%;background:#2b2118;color:#fff;padding:11px;border-radius:999px;font-weight:700;margin-top:8px}
+.modal{position:fixed;inset:0;background:#f7f1e8;z-index:300;overflow-y:auto;display:none;padding:16px}.modal.show{display:block}
+.backBtn{background:#fff;border:1px solid #e8ddd0;padding:10px 16px;border-radius:999px;font-weight:700;margin-bottom:12px}
+.detailImg{width:100%;border-radius:20px;height:340px;object-fit:cover}.gal{display:flex;gap:8px;margin:10px 0;overflow-x:auto}.gal img{width:70px;height:80px;object-fit:cover;border-radius:12px;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:12px;outline:none;font-size:14px;background:#fff}
+footer{background:#2b2118;color:#fff;padding:28px 18px;margin-top:20px;border-radius:24px 24px 0 0}footer a{color:#d9b896;display:block;margin:6px 0}
+.wa{position:fixed;bottom:20px;right:20px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:120;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.adminBox{background:#fff;padding:18px;border-radius:16px;margin:12px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{padding:10px 14px;border-radius:999px;background:#fff;border:1px solid #ddd;font-weight:700}.tabs button.active{background:#111;color:#fff}
+.preview{display:flex;gap:8px;flex-wrap:wrap}.preview img{width:60px;height:70px;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="topbar" id="topText">✨ Free Delivery Above Rs. 5000 | 7-10 Working Days</div>
+<header>
+<button class="menuBtn" onclick="openMenu()">☰</button>
+<div class="logo">BOGANZA<span>.</span></div>
+<div class="search"><input id="searchInput" placeholder="Search bags..." oninput="doSearch()"><button>🔍</button></div>
+<button class="iconBtn" onclick="openCart()">🛍️ <span id="cartCount">0</span></button>
+</header>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="drawer" id="drawer">
+<button style="float:right;background:none;font-size:20px" onclick="closeMenu()">✕</button>
+<h3 style="font-family:'Playfair Display',serif">Menu</h3>
+<a href="#" onclick="closeMenu();showHome()">🏠 Home</a>
+<a href="#" onclick="closeMenu();scrollToSec('shop')">👜 Shop Bags</a>
+<a href="#" onclick="closeMenu();openCart()">🛍️ My Cart / Orders</a>
+<a href="#" onclick="closeMenu();openWhats()">💬 WhatsApp Us</a>
+<a href="#" class="admin" onclick="closeMenu();openAdmin()">🔐 Admin Panel</a>
+</div>
+
+<div id="homeView">
+<div class="hero"><div class="heroInner"><p style="font-weight:800;color:#8b6a4a">NEW COLLECTION 2026</p><h1 id="heroTitle">Luxury Bags for Every Woman</h1><p id="heroSub">Premium Quality - Cash on Delivery All Over Pakistan</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="scrollToSec('shop')">Shop Now →</button></div></div><img id="heroImg" class="heroImg" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"></div>
+<div class="section" id="shop"><div class="secHead"><h2>Shop Bags</h2><span id="prodCountText"></span></div>
+<div class="chips"><button class="chip active" onclick="filterCat('All',this)">All</button><button class="chip" onclick="filterCat('Tote',this)">Tote</button><button class="chip" onclick="filterCat('Crossbody',this)">Crossbody</button><button class="chip" onclick="filterCat('Handbag',this)">Handbag</button><button class="chip" onclick="filterCat('Clutch',this)">Clutch</button></div>
+<div class="grid" id="productGrid"></div></div>
+</div>
+
+<div class="modal" id="productModal"><button class="backBtn" onclick="closeProduct()">← Back</button><div style="max-width:700px;margin:auto;background:#fff;border-radius:24px;padding:16px"><img id="dImg" class="detailImg"><div class="gal" id="dGal"></div><h2 id="dName" style="font-family:'Playfair Display',serif;font-size:28px"></h2><p id="dCat" style="color:#888"></p><p style="font-size:22px;font-weight:800;margin:8px 0"><span id="dPrice"></span> <s id="dOld" style="color:#999;font-size:15px"></s></p><p id="dDesc" style="color:#555;line-height:1.7"></p><p><b>Colors:</b> <span id="dColors"></span></p><p><b>Brand:</b> <span id="dBrand"></span></p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" style="flex:1" onclick="buyNow()">Buy Now</button><button class="btn2" style="flex:1" onclick="addToCart()">Add to Cart</button></div></div></div>
+
+<div class="modal" id="cartModal"><button class="backBtn" onclick="closeCart()">← Back</button><div style="max-width:650px;margin:auto"><h2>🧾 Order Booking - Properly</h2><div id="cartItems" style="margin:14px 0"></div><div style="background:#fff;padding:16px;border-radius:16px"><h3>Customer Details</h3><input id="cName" placeholder="Full Name *"><input id="cPhone" placeholder="Phone *"><input id="cCity" placeholder="City *"><textarea id="cAddr" placeholder="Complete Address *"></textarea><select id="cPay"><option>Cash on Delivery</option><option>Bank Transfer</option><option>JazzCash / Easypaisa</option></select><p id="totalText" style="font-weight:800;margin:10px 0"></p><button class="btn" style="width:100%" onclick="placeOrder()">✅ Confirm Order</button><p id="orderMsg" style="color:green;margin-top:8px"></p></div><div style="background:#fff;padding:16px;border-radius:16px;margin-top:12px"><h3>My Orders</h3><div id="myOrders"></div></div></div></div>
+
+<div class="modal" id="adminModal"><button class="backBtn" onclick="closeAdmin()">← Back to Website</button><div style="max-width:900px;margin:auto"><h1 style="font-family:'Playfair Display',serif">BOGANZA Admin 🔐</h1>
+<div id="loginBox" class="adminBox"><h3>Admin Login</h3><p><small>Password: <b>boganza123</b></small></p><input type="password" id="adminPass" placeholder="Password likhen"><button class="btn" style="width:100%" onclick="doLogin()">Login →</button><p id="loginMsg" style="color:red"></p></div>
+<div id="adminDash" style="display:none"><div class="adminBox" style="display:flex;justify-content:space-between"><b id="adminStats"></b><button onclick="doLogout()" style="background:#ffecec;padding:8px 12px;border-radius:8px;font-weight:700">Logout</button></div>
+<div class="tabs"><button id="tBtnProducts" class="active" onclick="adminTab('products')">📦 Products</button><button id="tBtnOrders" onclick="adminTab('orders')">🧾 Orders</button><button id="tBtnHero" onclick="adminTab('hero')">🖼️ Hero</button><button id="tBtnSettings" onclick="adminTab('settings')">⚙️ Settings / Footer</button></div>
+<div id="aProducts" class="adminBox"><h3>➕ Naya Product</h3><input id="fName" placeholder="Product Name *"><select id="fCat"><option>Tote</option><option>Crossbody</option><option>Handbag</option><option>Clutch</option></select><div style="display:flex;gap:8px"><input id="fPrice" type="number" placeholder="Price"><input id="fOld" type="number" placeholder="Old Price"></div><textarea id="fDesc" placeholder="Description"></textarea><input id="fColors" placeholder="Colors - Black,Brown,Beige"><input id="fBrand" placeholder="Brand Name"><div style="border:2px dashed #ddd;padding:14px;border-radius:12px;text-align:center"><b>📸 Gallery se 5 Photos tak</b><input type="file" id="fGallery" accept="image/*" multiple onchange="handleGallery(this)"><div class="preview" id="galPrev"></div></div><input type="hidden" id="fEdit" value="-1"><button class="btn" style="width:100%" onclick="saveProduct()">💾 Save Product</button><div id="adminProdList" style="margin-top:14px"></div></div>
+<div id="aOrders" class="adminBox" style="display:none"><h3>🧾 Orders</h3><div id="adminOrderList"></div></div>
+<div id="aHero" class="adminBox" style="display:none"><h3>🖼️ Hero Control - Properly</h3><input id="hTitle" placeholder="Hero Title"><input id="hSub" placeholder="Hero Subtitle"><input type="file" accept="image/*" onchange="handleHero(this)"><div class="preview" id="heroPrev"></div><button class="btn" style="width:100%" onclick="saveHero()">Save Hero</button></div>
+<div id="aSettings" class="adminBox" style="display:none"><h3>⚙️ Settings / Footer</h3><label>WhatsApp Number</label><input id="sWhats" placeholder="923350854912"><label>Shop Phone</label><input id="sPhone" placeholder="0335..."><label>Footer About</label><input id="sAbout" placeholder="About text"><label>Topbar Text</label><input id="sTop" placeholder="Topbar"><label>Shipping</label><input id="sShip" type="number" placeholder="249"><button class="btn" style="width:100%" onclick="saveSettings()">Save Settings</button><p id="setMsg" style="color:green"></p></div>
+</div></div></div>
+
+<footer id="footer"><div style="max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:20px"><div><h3 style="font-family:'Playfair Display',serif;font-size:24px">BOGANZA.</h3><p id="footerAbout" style="color:#ccc;margin-top:8px">Premium Bags - Cash on Delivery All Over Pakistan.</p></div><div><b>Quick Links</b><a href="#" onclick="scrollToSec('shop')">Shop Bags</a><a href="#" onclick="openAdmin()">Admin Panel</a></div><div><b>Contact</b><p id="footerPhone" style="color:#ccc;margin-top:6px">Phone: 0335-0854912</p><p id="footerWhats" style="color:#ccc">WhatsApp: 923350854912</p></div><div><b>Follow</b><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a></div></div><p style="text-align:center;color:#888;margin-top:20px;font-size:13px">© 2026 BOGANZA - All Rights Reserved</p></footer>
+<a class="wa" href="#" onclick="openWhats()">💬</a>
+<script>
+let defaultProducts=[{name:"The Everyday Tote",cat:"Tote",price:3499,old:4999,desc:"Spacious daily tote with premium leather finish.",colors:["Black","Brown","Beige"],brand:"BOGANZA",imgs:["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800","https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800","https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800"]},{name:"Mini Crossbody",cat:"Crossbody",price:2499,old:3299,desc:"Compact & stylish crossbody.",colors:["Black","Pink","White"],brand:"BOGANZA",imgs:["https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"]},{name:"Chic Shoulder Bag",cat:"Handbag",price:2999,old:3999,desc:"Elegant shoulder bag with gold chain.",colors:["Black","Golden"],brand:"BOGANZA",imgs:["https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800","https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800"]},{name:"Evening Clutch",cat:"Clutch",price:1999,old:2799,desc:"Beautiful evening clutch for weddings.",colors:["Golden","Silver","Black"],brand:"BOGANZA",imgs:["https://images.unsplash.com/photo-1591561954557-26941169b49e?w=800","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"]}];
+let getP=()=>{try{let p=JSON.parse(localStorage.getItem('boganza_products')||"null"); if(p&&p.length) return p}catch(e){} return defaultProducts};
+let getOrders=()=>{try{return JSON.parse(localStorage.getItem('boganza_orders')||"[]")}catch(e){return []}};
+let getSet=()=>{try{return JSON.parse(localStorage.getItem('boganza_settings')||"{}")}catch(e){return {}}};
+let cart=[]; let curCat='All'; let curProduct=null; let tempImgs=[]; let tempHero="";
+function openMenu(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
+function closeMenu(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
+function scrollToSec(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function showHome(){document.getElementById('homeView').style.display='block'}
+function openWhats(){let s=getSet(); let w=s.whats||'923350854912'; window.open('https://wa.me/'+w+'?text='+encodeURIComponent('Assalam-o-Alaikum BOGANZA, mujhe order karna hai'),'_blank')}
+function doSearch(){renderProducts(document.getElementById('searchInput').value.toLowerCase())}
+function filterCat(c,el){curCat=c; document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); el.classList.add('active'); renderProducts()}
+function renderProducts(q=''){let list=getP().filter(p=>(curCat==='All'||p.cat===curCat)&&(!q||p.name.toLowerCase().includes(q))); document.getElementById('productGrid').innerHTML=list.map(p=>{let idx=getP().indexOf(p); return `<div class="card" onclick="openProduct(${idx})"><img src="${p.imgs[0]}"><div class="cardBody"><small>${p.cat} • ${p.brand||'BOGANZA'}</small><h3>${p.name}</h3><div class="price">Rs. ${p.price} <s>${p.old}</s></div><button class="addBtn" onclick="event.stopPropagation();quickAdd(${idx})">Add to Cart 🛍️</button></div></div>`}).join(''); document.getElementById('prodCountText').innerText=list.length+' Products'}
+function openProduct(i){curProduct=getP()[i]; document.getElementById('productModal').classList.add('show'); document.getElementById('dImg').src=curProduct.imgs[0]; document.getElementById('dName').innerText=curProduct.name; document.getElementById('dCat').innerText=curProduct.cat+' • '+curProduct.brand; document.getElementById('dPrice').innerText='Rs. '+curProduct.price; document.getElementById('dOld').innerText='Rs. '+curProduct.old; document.getElementById('dDesc').innerText=curProduct.desc; document.getElementById('dBrand').innerText=curProduct.brand||'BOGANZA'; document.getElementById('dColors').innerText=curProduct.colors.join(', '); document.getElementById('dGal').innerHTML=curProduct.imgs.map(im=>`<img src="${im}" onclick="document.getElementById('dImg').src=this.src">`).join('')}
+function closeProduct(){document.getElementById('productModal').classList.remove('show')}
+function quickAdd(i){cart.push(getP()[i]); updateCart(); alert('Cart me add ho gaya!')}
+function addToCart(){cart.push(curProduct); updateCart(); closeProduct(); openCart()}
+function buyNow(){cart=[curProduct]; updateCart(); closeProduct(); openCart()}
+function updateCart(){document.getElementById('cartCount').innerText=cart.length; let total=cart.reduce((a,b)=>a+b.price,0); let s=getSet(); let ship=Number(s.ship||249); document.getElementById('cartItems').innerHTML=cart.length?cart.map((c,ix)=>`<div style="background:#fff;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center"><img src="${c.imgs[0]}" style="width:50px;height:60px;object-fit:cover;border-radius:8px"><div style="flex:1"><b>${c.name}</b><br>Rs. ${c.price}</div><button onclick="cart.splice(${ix},1);updateCart()">✕</button></div>`).join(''):'<p>Cart khali hai.</p>'; document.getElementById('totalText').innerText='Total: Rs. '+(total+(cart.length?ship:0))+' (Shipping Rs. '+ship+')'; document.getElementById('myOrders').innerHTML=getOrders().map(o=>`<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin-bottom:8px"><b>${o.id}</b> - ${o.status}<br>${o.items}<br>Total Rs. ${o.total}</div>`).join('')||'Koi order nahi.'}
+function openCart(){document.getElementById('cartModal').classList.add('show'); updateCart()}
+function closeCart(){document.getElementById('cartModal').classList.remove('show')}
+function placeOrder(){let name=document.getElementById('cName').value.trim(), phone=document.getElementById('cPhone').value.trim(), city=document.getElementById('cCity').value.trim(), addr=document.getElementById('cAddr').value.trim(); if(!name||!phone||!city||!addr||!cart.length){alert('Please sari details bharein!');return} let s=getSet(); let ship=Number(s.ship||249); let total=cart.reduce((a,b)=>a+b.price,0)+ship; let order={id:'ORD-'+Date.now().toString().slice(-6),name,phone,city,address:addr,items:cart.map(c=>c.name+' (Rs.'+c.price+')').join(', '),total,payment:document.getElementById('cPay').value,status:'New',date:new Date().toLocaleString()}; let orders=getOrders(); orders.push(order); localStorage.setItem('boganza_orders',JSON.stringify(orders)); let msg=`NEW ORDER ${order.id}\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${addr}\nItems: ${order.items}\nTotal: Rs. ${total}\nPayment: ${order.payment}`; window.open('https://wa.me/'+(s.whats||'923350854912')+'?text='+encodeURIComponent(msg),'_blank'); document.getElementById('orderMsg').innerText='✅ Order Book Ho Gaya! Admin + WhatsApp pe chala gaya.'; cart=[]; updateCart();}
+function openAdmin(){document.getElementById('adminModal').classList.add('show'); if(localStorage.getItem('boganza_admin')==='yes'){showDash()}}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+funct
